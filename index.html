@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skele Clicker Deluxe Online</title>
+  <link rel="icon" type="image/png" href="logo.png?v=3" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+      <img src="logo.png?v=3" alt="Loading" class="loading-logo" />
+      <div class="loading-bar-track">
+        <div id="loadingBar" class="loading-bar-fill"></div>
+      </div>
+      <p class="loading-text">Summoning 50 meme skeletons...</p>
+    </div>
+  </div>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="title-container">
+        <img src="logo.png?v=3" alt="Skele Clicker Logo" class="game-logo" draggable="false"/>
+        <div>
+          <p class="eyebrow">Deluxe Online — Skele Clicker Edition</p>
+          <h1>Skele Clicker 💀</h1>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill"><span>Coins</span><strong id="coinCount">0</strong></div>
+        <div class="stat-pill"><span>Clicks</span><strong id="clickCount">0</strong></div>
+        <div class="stat-pill"><span>Rattle/sec</span><strong id="autoCount">0</strong></div>
+        
+        <div class="music-container">
+          <button type="button" id="musicToggle" class="music-toggle">🎵 Music: On</button>
+          <select id="trackSelect" class="track-select" title="Choose Background Music">
+            <option value="lofi">🌸 Warm Lofi (MP3)</option>
+            <option value="piano">🎹 Abstract Piano (MP3)</option>
+            <option value="synth" selected>🔮 Synth Pads (Offline)</option>
+          </select>
+        </div>
+        <button type="button" id="settingsButton" class="settings-gear" title="Game Menu & Settings">⚙️</button>
+      </div>
+    </header>
+
+    <section class="progress-panel">
+      <div class="progress-labels">
+        <span>⚡ Spooky Charge</span>
+        <strong id="progressText">0%</strong>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="game-panel">
+        <div class="main-click-area">
+          <button type="button" id="clickButton" class="clicker-button">
+            <span class="button-emote">🦴</span>
+            <span>Tap the Skeleton</span>
+            <span class="button-emote">🦴</span>
+          </button>
+        </div>
+        <div class="message-banner" id="messageBanner">Click to earn coins, fill the Spooky Charge, and collect skeleton warriors!</div>
+      </section>
+
+      <aside class="sidebar">
+        <!-- Shop: Create Tiers -->
+        <section class="shop-card">
+          <h2>🛒 Create Shop</h2>
+          <div class="shop-actions">
+            <div class="tier-section">
+              <p class="tier-label">🦴 Basic Create <span class="tier-info">Standard rates</span></p>
+              <div class="tier-buttons">
+                <button class="shop-button" data-buy="gacha1">x1 <span>1,500</span></button>
+                <button class="shop-button" data-buy="gacha10">x10 <span>12,500</span></button>
+              </div>
+            </div>
+            <div class="tier-section">
+              <p class="tier-label">🔮 Premium Create <span class="tier-info">Guaranteed Uncommon+</span></p>
+              <div class="tier-buttons">
+                <button class="shop-button premium-btn" data-buy="premium1">x1 <span>5,000</span></button>
+                <button class="shop-button premium-btn" data-buy="premium10">x10 <span>42,000</span></button>
+              </div>
+            </div>
+            <!-- Epic and Legendary Creates are exclusive to Spooky Charge! -->
+          </div>
+        </section>
+
+        <!-- Upgrades -->
+        <section class="shop-card">
+          <h2>⬆️ Upgrades</h2>
+          <div class="shop-actions powerups">
+            <button class="shop-button small" data-buy="click">+Click Power <span id="clickUpgradeCost">250</span></button>
+            <button class="shop-button small" data-buy="auto">+Auto Rattle <span id="autoUpgradeCost">400</span></button>
+          </div>
+        </section>
+
+        <!-- Inventory -->
+        <section class="shop-card inventory-panel">
+          <div class="inventory-panel-header">
+            <div>
+              <p class="panel-kicker">Storage</p>
+              <h2>Create Inventory</h2>
+            </div>
+            <div class="open-buttons">
+              <button type="button" id="open1Button" class="open-btn open-1">Open ×1</button>
+              <button type="button" id="open10Button" class="open-btn open-10">Open ×10</button>
+            </div>
+          </div>
+          <div class="inventory-controls">
+            <span id="createCount">0 creates</span>
+            <span class="inventory-tip">Spooky Charge awards random tier creates</span>
+          </div>
+          <div id="inventoryList" class="inventory-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="collection-panel">
+      <div class="collection-header">
+        <div>
+          <p class="panel-kicker">Wardrobe</p>
+          <h2>Skeleton Collection (50 Epic Meme Versions)</h2>
+        </div>
+        <button type="button" id="filterOwned">Owned Only</button>
+      </div>
+      <div id="cardGrid" class="card-grid"></div>
+    </section>
+  </div>
+
+  <!-- Gacha Results Overlay -->
+  <div id="gachaOverlay" class="gacha-overlay hidden">
+    <div id="gachaResults" class="gacha-results"></div>
+  </div>
+
+  <!-- Settings Menu Overlay -->
+  <div id="settingsOverlay" class="settings-overlay hidden">
+    <div class="settings-panel">
+      <div class="settings-header">
+        <h2>⚙️ Game Menu & Settings</h2>
+        <button type="button" id="settingsCloseBtn" class="settings-close" title="Close Menu">×</button>
+      </div>
+      <div class="settings-body">
+        <!-- Audio settings -->
+        <div class="setting-row">
+          <span>🎵 Background Music</span>
+          <button type="button" id="menuMusicToggle" class="toggle-btn">On</button>
+        </div>
+        <div class="setting-row">
+          <span>🔊 Music Volume</span>
+          <div class="setting-stats">
+            <input type="range" id="volumeMusic" min="0" max="1" step="0.05" value="0.22" style="width: 140px; accent-color: var(--accent);" />
+          </div>
+        </div>
+        <div class="setting-row">
+          <span>🔊 SFX Volume</span>
+          <div class="setting-stats">
+            <input type="range" id="volumeSFX" min="0" max="1" step="0.05" value="0.50" style="width: 140px; accent-color: var(--accent);" />
+          </div>
+        </div>
+
+        <!-- Autosave settings -->
+        <div class="setting-row">
+          <span>💾 Autosave (5s)</span>
+          <button type="button" id="autosaveToggle" class="toggle-btn">On</button>
+        </div>
+        <div class="setting-row">
+          <span>💾 Force Save</span>
+          <button type="button" id="manualSaveBtn" class="toggle-btn" style="background: linear-gradient(90deg, #7ea2ed, #5577cc);">Save Now</button>
+        </div>
+
+        <!-- Reset settings -->
+        <div class="setting-row" style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+          <span>💀 Danger Zone</span>
+          <button type="button" id="resetGameBtn" class="reset-btn">Reset All Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebration Particle Overlay -->
+  <div id="celebrationOverlay" class="celebration-overlay hidden"></div>
+
+  <!-- Autosave Toast Notification -->
+  <div id="saveToast" class="save-toast hidden">💾 Progress Saved!</div>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
